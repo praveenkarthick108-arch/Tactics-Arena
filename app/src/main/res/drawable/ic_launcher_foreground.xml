@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Crossed swords emblem, centered within the adaptive icon safe zone -->
+    <group android:translateX="0" android:translateY="0">
+        <!-- Blade 1 -->
+        <path
+            android:fillColor="#7FE3FF"
+            android:pathData="M40,38 L46,32 L72,58 L66,64 Z" />
+        <!-- Blade 2 -->
+        <path
+            android:fillColor="#FFD479"
+            android:pathData="M68,38 L62,32 L36,58 L42,64 Z" />
+        <!-- Hilt cross 1 -->
+        <path
+            android:fillColor="#E8EEF7"
+            android:pathData="M62,66 L72,66 L72,70 L62,70 Z" />
+        <!-- Hilt cross 2 -->
+        <path
+            android:fillColor="#E8EEF7"
+            android:pathData="M36,66 L46,66 L46,70 L36,70 Z" />
+        <!-- Gem -->
+        <path
+            android:fillColor="#FF6B9D"
+            android:pathData="M54,40 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    </group>
+</vector>
