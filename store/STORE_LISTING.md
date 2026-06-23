@@ -46,7 +46,9 @@ auto battler, auto chess, strategy, tactics, drafter, roguelike
 
 ## Data safety form answers
 - Does your app collect or share user data? **No.**
-- The app stores nothing off-device and has no network calls.
+- The app stores all progress on-device. Its only network request loads an
+  open-source 3D rendering library (model-viewer) from a CDN for the in-game 3D
+  viewer; no personal/user data is transmitted.
 
 ## Monetization
 - Free. No in-app purchases. No ads.

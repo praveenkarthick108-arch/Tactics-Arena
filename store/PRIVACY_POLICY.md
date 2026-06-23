@@ -7,9 +7,14 @@ device. We respect your privacy.
 
 ## Information we collect
 **None.** The app does not collect, store, transmit, or share any personal
-information. It has no user accounts, no analytics, no advertising, and makes no
-network connections. All game progress exists only on your device for the
-duration of play.
+information. It has no user accounts, no analytics, and no advertising. All game
+progress is stored only on your device.
+
+## Network use
+The app is otherwise fully offline. The **only** network request it makes is to
+load Google's open-source `model-viewer` rendering library from a public CDN
+(unpkg.com) when you open the in-game 3D champion viewer. This request sends no
+personal data — it only fetches a JavaScript file used to display 3D models.
 
 ## Permissions
 The app requests no sensitive permissions.

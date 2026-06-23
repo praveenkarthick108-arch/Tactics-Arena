@@ -18,6 +18,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,11 +33,13 @@ import androidx.compose.ui.unit.sp
 import com.prodapt.tacticsarena.game.Difficulty
 import com.prodapt.tacticsarena.game.GameViewModel
 import com.prodapt.tacticsarena.game.RunRecord
+import com.prodapt.tacticsarena.model.ChampionTemplate
 import com.prodapt.tacticsarena.model.Champions
 import com.prodapt.tacticsarena.ui.theme.Palette
 
 @Composable
 fun ProfileScreen(vm: GameViewModel) {
+    var viewing by remember { mutableStateOf<ChampionTemplate?>(null) }
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF13182E), Palette.Background)))) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -69,10 +75,12 @@ fun ProfileScreen(vm: GameViewModel) {
 
             // Champion collection
             Text("CHAMPION COLLECTION", color = Palette.Blue, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Text("Tap a champion to view it in 3D 🔄", color = Palette.TextMuted, fontSize = 11.sp)
             Champions.all.forEach { tpl ->
                 val mastery = vm.masteryOf(tpl.id)
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Palette.Surface)
+                        .clickable { viewing = tpl }
                         .padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -87,6 +95,8 @@ fun ProfileScreen(vm: GameViewModel) {
             }
             Spacer(Modifier.width(4.dp))
         }
+
+        viewing?.let { tpl -> Champion3DViewer(tpl) { viewing = null } }
     }
 }
 

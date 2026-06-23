@@ -76,6 +76,10 @@ a signed `.aab` uploaded on the Google Play Store.
 - **Carousel rounds** — free champion draft on rounds 3 / 8 / 13 / 18.
 - **Unit tests** — JVM tests for economy, traits, items and champion data
   (`app/src/test/...`, run via `./gradlew test` or Android Studio).
+- **3D champion viewer** *(feature/3d-models branch)* — tap a champion in
+  **Profile → Champion Collection** to view a rotatable 3D model. Drop free CC0
+  `.glb` files into `app/src/main/assets/models/` (one per class). Full guide and
+  sources in that folder's `README.md`. Until you add models, a placeholder shows.
 
 ---
 
