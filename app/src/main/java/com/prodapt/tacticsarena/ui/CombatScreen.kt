@@ -132,24 +132,38 @@ private fun CombatToken(snap: com.prodapt.tacticsarena.game.CombatantSnapshot, s
                 Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(Color.Black.copy(0.6f))
             ) { Box(Modifier.fillMaxWidth(snap.manaFrac).fillMaxHeight().background(Palette.Mana)) }
             androidx.compose.foundation.layout.Spacer(Modifier.height(2.dp))
-            // Body
-            Box(
-                Modifier.size(sizeDp * 0.74f).clip(CircleShape)
-                    .background(
-                        Brush.radialGradient(
-                            listOf(Color(snap.color), Color(snap.color).copy(alpha = 0.6f))
-                        )
+            // Body (with a soft cast-glow halo behind it)
+            Box(contentAlignment = Alignment.Center) {
+                if (snap.casting) {
+                    Box(
+                        Modifier.size(sizeDp * 0.95f).clip(CircleShape)
+                            .background(Palette.Gold.copy(alpha = 0.30f))
                     )
-                    .border(if (snap.casting) 3.dp else 2.dp, if (snap.casting) Palette.Gold else teamColor, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    if (snap.isBoss) "☠" else snap.name.take(2),
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = if (snap.isBoss) 18.sp else 11.sp
-                )
+                }
+                Box(
+                    Modifier.size(sizeDp * 0.74f).clip(CircleShape)
+                        .background(
+                            Brush.radialGradient(
+                                listOf(Color(snap.color), Color(snap.color).copy(alpha = 0.6f))
+                            )
+                        )
+                        .border(if (snap.casting) 3.dp else 2.dp, if (snap.casting) Palette.Gold else teamColor, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        if (snap.isBoss) "☠" else snap.name.take(2),
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = if (snap.isBoss) 18.sp else 11.sp
+                    )
+                }
             }
+            // Ground shadow for a grounded, 2.5D feel
+            androidx.compose.foundation.layout.Spacer(Modifier.height(1.dp))
+            Box(
+                Modifier.fillMaxWidth(0.55f).height(4.dp).clip(RoundedCornerShape(50))
+                    .background(Color.Black.copy(alpha = 0.35f))
+            )
         }
     }
 }

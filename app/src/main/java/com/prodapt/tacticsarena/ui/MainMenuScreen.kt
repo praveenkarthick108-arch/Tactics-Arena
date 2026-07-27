@@ -56,9 +56,17 @@ fun MainMenuScreen(vm: GameViewModel) {
         ) {
             CurrencyBar(vm)
 
-            Spacer(Modifier.height(4.dp))
-            Text("⚔  TACTICS ARENA", color = Palette.Text, fontWeight = FontWeight.Black, fontSize = 30.sp)
-            Text("Auto-battler • new event every day", color = Palette.TextMuted, fontSize = 13.sp)
+            // Live 3D animated centerpiece (Three.js) with the title overlaid.
+            Box(
+                Modifier.fillMaxWidth().height(210.dp).clip(RoundedCornerShape(16.dp))
+                    .background(Palette.Background)
+            ) {
+                MenuHero3D(Modifier.fillMaxSize())
+                Column(Modifier.align(Alignment.BottomStart).padding(14.dp)) {
+                    Text("⚔  TACTICS ARENA", color = Palette.Text, fontWeight = FontWeight.Black, fontSize = 28.sp)
+                    Text("Auto-battler • new event every day", color = Palette.TextMuted, fontSize = 12.sp)
+                }
+            }
 
             EventCard(vm)
             WeeklyCard(vm)
